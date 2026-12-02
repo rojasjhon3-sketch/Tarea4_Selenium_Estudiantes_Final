@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduGestión | Sistema de estudiantes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">EG</span><div><strong>EduGestión</strong><small>Administración académica</small></div></div>
+    <div id="session-area" class="session-area" hidden>
+      <span id="user-label"></span>
+      <button id="logout-btn" class="button button-outline" data-testid="logout">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login-view" class="login-layout">
+      <div class="intro">
+        <p class="eyebrow">PLATAFORMA ACADÉMICA</p>
+        <h1>Gestión de estudiantes, simple y organizada.</h1>
+        <p>Administra matrículas, datos de contacto y carreras desde un solo lugar.</p>
+        <div class="intro-note"><strong>Entorno de demostración</strong><br>Los datos se guardan localmente en este navegador.</div>
+      </div>
+      <form id="login-form" class="panel login-card" novalidate>
+        <h2>Iniciar sesión</h2>
+        <p class="muted">Ingresa tus credenciales para continuar.</p>
+        <label for="login-email">Correo electrónico</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" data-testid="login-email" placeholder="admin@edugestion.test">
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" data-testid="login-password" placeholder="Contraseña">
+        <p id="login-error" class="form-message error" role="alert" data-testid="login-error"></p>
+        <button class="button button-primary full" type="submit" data-testid="login-submit">Entrar</button>
+        <div class="demo-credentials"><strong>Credenciales de prueba</strong><br>admin@edugestion.test<br>Admin123!</div>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="page-heading">
+        <div><p class="eyebrow">PANEL PRINCIPAL</p><h1>Estudiantes</h1><p class="muted">Administra los registros académicos.</p></div>
+        <button id="new-student-btn" class="button button-primary" data-testid="new-student">+ Nuevo estudiante</button>
+      </div>
+      <div class="stats">
+        <article class="stat-card"><span>Total de estudiantes</span><strong id="total-count" data-testid="total-count">0</strong></article>
+        <article class="stat-card"><span>Registros activos</span><strong id="active-count">0</strong></article>
+        <article class="stat-card"><span>Carreras registradas</span><strong id="career-count">0</strong></article>
+      </div>
+      <section class="panel">
+        <div class="toolbar">
+          <div><h2>Listado de estudiantes</h2><p class="muted">Busca por nombre, matrícula, correo o carrera.</p></div>
+          <input id="search-input" class="search" type="search" placeholder="Buscar estudiante..." data-testid="search">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Matrícula</th><th>Nombre</th><th>Correo</th><th>Carrera</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody id="student-table-body" data-testid="student-list"></tbody>
+          </table>
+          <div id="empty-state" class="empty-state" hidden>No hay estudiantes que coincidan con la búsqueda.</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="student-modal" class="modal-backdrop" hidden>
+    <section class="panel modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-heading"><div><p class="eyebrow">REGISTRO ACADÉMICO</p><h2 id="modal-title">Nuevo estudiante</h2></div><button id="close-modal" class="icon-button" aria-label="Cerrar">×</button></div>
+      <form id="student-form" novalidate>
+        <input id="student-id" type="hidden">
+        <div class="form-grid">
+          <div><label for="student-code">Matrícula *</label><input id="student-code" maxlength="12" data-testid="student-code" placeholder="2025-0001"></div>
+          <div><label for="student-name">Nombre completo *</label><input id="student-name" maxlength="60" data-testid="student-name" placeholder="Nombre y apellido"></div>
+          <div><label for="student-email">Correo electrónico *</label><input id="student-email" type="email" maxlength="100" data-testid="student-email" placeholder="estudiante@correo.com"></div>
+          <div><label for="student-career">Carrera *</label><select id="student-career" data-testid="student-career"><option value="">Selecciona una carrera</option><option>Desarrollo de Software</option><option>Redes de Información</option><option>Seguridad Informática</option><option>Multimedia</option><option>Mecatrónica</option></select></div>
+          <div><label for="student-status">Estado</label><select id="student-status" data-testid="student-status"><option>Activo</option><option>Inactivo</option></select></div>
+        </div>
+        <p id="student-error" class="form-message error" role="alert" data-testid="student-error"></p>
+        <div class="modal-actions"><button type="button" id="cancel-form" class="button button-outline">Cancelar</button><button type="submit" class="button button-primary" data-testid="save-student">Guardar estudiante</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

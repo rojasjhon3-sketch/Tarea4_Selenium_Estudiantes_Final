@@ -1,0 +1,18 @@
+INICIO RAPIDO – WINDOWS
+
+1. Instala Python 3.10+ y Google Chrome.
+2. Abre PowerShell en esta carpeta.
+3. Ejecuta: py -m http.server 8000 --directory app
+4. Abre http://127.0.0.1:8000 y prueba:
+   Correo: admin@edugestion.test
+   Clave: Admin123!
+5. Abre una segunda terminal en esta carpeta.
+6. Ejecuta:
+   py -m venv .venv
+   .venv\\Scripts\\activate
+   py -m pip install -r requirements.txt
+7. Con la aplicación todavía abierta, ejecuta:
+   py -m pytest --html=reports/reporte.html --self-contained-html
+8. Revisa reports/reporte.html y evidencias/.
+
+Si 'py' no se reconoce, instala Python y marca la opción 'Add Python to PATH'.

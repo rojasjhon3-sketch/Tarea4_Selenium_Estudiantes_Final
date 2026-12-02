@@ -134,3 +134,18 @@ def test_crear_estudiante_correo_duplicado(driver, page):
     page.fill(unique_code(), "Otro Estudiante", "ana.martinez@test.com")
     page.save()
     assert "Ya existe un estudiante con ese correo" in page.error()
+
+def test_crear_estudiante_nombre_longitud_minima(driver, page):
+    page.open_new()
+    code = unique_code()
+    page.fill(code, "Ana", f"{code.lower()}@test.com")
+    page.save()
+    assert any(code in row.text for row in page.rows())
+
+
+def test_crear_estudiante_matricula_longitud_minima(driver, page):
+    page.open_new()
+    code = "M" + uuid.uuid4().hex[:3]
+    page.fill(code, "Nombre Válido", f"{code.lower()}@test.com")
+    page.save()
+    assert any(code in row.text for row in page.rows())

@@ -1,4 +1,17 @@
 # Tarea 4 – Aplicación de estudiantes y pruebas automatizadas
+## Aplicación desplegada
+
+La aplicación web EduGestión se encuentra disponible mediante GitHub Pages.
+
+**Enlace para acceder a la aplicación:**
+
+[**Abrir EduGestión**](https://rojasjhon3-sketch.github.io/Tarea4_Selenium_Estudiantes_Final/app/)
+
+**Credenciales de demostración:**
+- Correo: `admin@edugestion.test`
+- Contraseña: `Admin123!`
+
+
 
 ## 1. Contenido
 - `app/`: aplicación web EduGestión (login y CRUD de estudiantes).
